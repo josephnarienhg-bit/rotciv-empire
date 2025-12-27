@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Essac Mary Restaurant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Essac Mary Restaurant</h1>
+  </header>
+  <main>
+    <section id="menu">
+      <h2>Menu</h2>
+      <div id="menu-list" class="grid"></div>
+    </section>
+
+    <aside id="cart">
+      <h2>Cart</h2>
+      <div id="cart-items"></div>
+      <div class="cart-footer">
+        <div>Total: ₹<span id="cart-total">0</span></div>
+        <div class="cart-actions">
+          <button id="clear-cart">Clear Cart</button>
+          <button id="print-bill">Print Bill</button>
+          <button id="pay-now">Pay Now (QR)</button>
+        </div>
+      </div>
+    </aside>
+
+    <section id="admin">
+      <h2>Manage Menu</h2>
+      <form id="menu-form">
+        <input type="hidden" id="menu-id" />
+        <input id="menu-name" placeholder="Name" required />
+        <input id="menu-price" placeholder="Price" type="number" required />
+        <input id="menu-image" placeholder="Image URL (optional)" />
+        <div>
+          <button type="submit">Save</button>
+          <button type="button" id="menu-reset">Reset</button>
+        </div>
+      </form>
+      <div id="admin-list"></div>
+    </section>
+  </main>
+
+  <!-- Payment modal -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-payment">Close</button>
+      <h3>Payment</h3>
+      <div id="payment-details"></div>
+      <div style="margin-top: 20px;">
+        <button id="process-payment" style="background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px;">Process Payment</button>
+        <button id="confirm-order" style="background: var(--accent); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
